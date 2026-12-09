@@ -1,0 +1,176 @@
+
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #101020;
+color: white;
+font-family: Arial, sans-serif;
+}
+
+button {
+font-family: inherit;
+}
+
+.app {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 35px 20px;
+}
+
+.header {
+text-align: center;
+margin-bottom: 45px;
+}
+
+.logo {
+font-size: 25px;
+font-weight: 900;
+letter-spacing: 3px;
+color: #b69aff;
+}
+
+.header p {
+font-size: 11px;
+letter-spacing: 4px;
+color: #85839f;
+}
+
+.game {
+width: 100%;
+max-width: 520px;
+text-align: center;
+}
+
+h1 {
+font-size: 34px;
+margin-bottom: 10px;
+}
+
+.description {
+color: #a4a2bb;
+line-height: 1.5;
+margin-bottom: 30px;
+}
+
+.stats {
+display: flex;
+flex-direction: column;
+gap: 15px;
+margin-bottom: 22px;
+}
+
+.stat {
+flex: 1;
+background: #1c1b35;
+border: 1px solid #39335d;
+border-radius: 14px;
+padding: 16px;
+}
+
+.stat span {
+display: block;
+font-size: 11px;
+color: #9993bc;
+letter-spacing: 1px;
+margin-bottom: 8px;
+}
+
+.stat strong {
+font-size: 25px;
+color: #c3a9ff;
+}
+
+.board {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 12px;
+}
+
+.card {
+aspect-ratio: 1;
+border: 2px solid #51417e;
+border-radius: 15px;
+background: linear-gradient(145deg, #393064, #211d40);
+color: white;
+font-size: 35px;
+font-weight: bold;
+cursor: pointer;
+transition: transform 0.25s, background 0.25s;
+}
+
+.card:not(:disabled):hover {
+transform: translateY(-4px);
+background: #51417e;
+}
+
+.card.open {
+background: #eeeaff;
+border-color: #b69aff;
+color: #26203e;
+transform: rotateY(180deg);
+}
+
+.card.matched {
+background: #174e43;
+border-color: #39d6a0;
+color: white;
+cursor: default;
+opacity: 0.75;
+}
+
+.win-message {
+margin-top: 25px;
+padding: 20px;
+background: #174e43;
+border: 1px solid #39d6a0;
+border-radius: 14px;
+color: #a9ffdc;
+line-height: 2;
+font-weight: bold;
+}
+
+.restart {
+margin-top: 25px;
+padding: 15px 35px;
+border: none;
+border-radius: 12px;
+background: #9874ed;
+color: white;
+font-size: 15px;
+font-weight: bold;
+cursor: pointer;
+transition: 0.2s;
+}
+
+.restart:hover {
+background: #b69aff;
+transform: translateY(-2px);
+}
+
+footer {
+margin-top: auto;
+padding-top: 50px;
+color: #686580;
+font-size: 11px;
+letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+.board {
+gap: 8px;
+}
+
+.card {
+font-size: 27px;
+border-radius: 10px;
+}
+
+h1 {
+font-size: 28px;
+}
+}
