@@ -11,14 +11,22 @@ function createDeck() {
 }
 
 function App() {
+  // массив всех карточек
   const [cards, setCards] = useState(createDeck);
+  // ID открытых карточек
   const [flipped, setFlipped] = useState([]);
+  // ID найденных карточек
   const [matched, setMatched] = useState([]);
+  // Количество ходов
   const [moves, setMoves] = useState(0);
+  // Блокировка кликов во время проверки пары
   const [locked, setLocked] = useState(false);
+  // таймер ссылка
   const timeRef = useRef(null);
 
+  // обработчик события клик на карточку
   function handleCardClick(card) {
+    // запрет на открытие карточки повторно
     if (
       locked || flipped.includes(card.id) || matched.includes(card.id)
     ) { return }
@@ -26,6 +34,7 @@ function App() {
     const nextFlipped = [...flipped, card.id];
     setFlipped(nextFlipped);
 
+    // если открыты две карточки
     if (nextFlipped.length === 2) {
       setMoves((prev) => prev + 1);
       setLocked(true);
@@ -36,6 +45,7 @@ function App() {
         (item) => item.id === nextFlipped[1]
       );
 
+      // проверка совпадения 
       if (first.emoji === second.emoji) {
         setMatched((prev) => [...prev, first.id, second.id]);
         setFlipped([]);
@@ -49,10 +59,12 @@ function App() {
     }
   }
 
+  // удаляем таймер
   useEffect(() => {
     return () => clearTimeout(timeRef.current);
   }, []);
 
+  // перезапуск игры, нова доска, чистка переменных
   function restartGame() {
     clearTimeout(timeRef.current);
     setCards(createDeck());
